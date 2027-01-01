@@ -21,6 +21,6 @@ This manifest records the local source artifacts prepared for publication. It do
 - [x] Repository README
 - [x] Artifact metadata and checksums
 - [ ] Lean project archive
-- [ ] TeX source
+- [x] TeX source (`paper/main.tex`; 148,011 bytes)
 
 The archive is below GitHub's 100 MB per-file limit, but the connected GitHub interface available in this session does not provide a local-file push or release-asset upload operation. The checksums above can be used to verify the files after a separate authenticated upload.
