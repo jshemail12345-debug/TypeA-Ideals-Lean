@@ -49,7 +49,7 @@ jobs:
       - name: Recursively scan every Lean source file
         working-directory: r1051
         run: |
-          if find TypeAIdeals -type f -name '*.lean' -print0 | xargs -0 grep -nE '\\b(sorry|admit|axiom|native_decide)\\b'; then
+          if find TypeAIdeals -type f -name '*.lean' -print0 | xargs -0 grep -nE '\b(sorry|admit|axiom|native_decide)\b'; then
             echo "Forbidden declaration or proof placeholder detected"
             exit 1
           fi
