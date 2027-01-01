@@ -1,0 +1,65 @@
+name: R1051 clean rebuild and audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TypeA_Ideals_Lean_R1051.zip"
+      - ".github/workflows/r1051-rebuild.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract the exact R1051 archive
+        run: |
+          mkdir -p r1051
+          unzip -q TypeA_Ideals_Lean_R1051.zip -d r1051
+          test -f r1051/lean-toolchain
+          test -f r1051/lake-manifest.json
+          test -f r1051/check.sh
+          echo "Toolchain: $(cat r1051/lean-toolchain)"
+          echo "Lean modules: $(find r1051/TypeAIdeals -type f -name '*.lean' | wc -l)"
+
+      - name: Install the pinned Lean toolchain and prepare Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          lake-package-directory: r1051
+          use-mathlib-cache: true
+
+      - name: Run the project's clean build and kernel audits
+        working-directory: r1051
+        run: |
+          bash check.sh 2>&1 | tee ../r1051-clean-rebuild.log
+
+      - name: Recursively scan every Lean source file
+        working-directory: r1051
+        run: |
+          if find TypeAIdeals -type f -name '*.lean' -print0 | xargs -0 grep -nE '\\b(sorry|admit|axiom|native_decide)\\b'; then
+            echo "Forbidden declaration or proof placeholder detected"
+            exit 1
+          fi
+          echo "PASS: recursive Lean source scan"
+
+      - name: Upload reproducibility log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: R1051-clean-rebuild-log
+          path: r1051-clean-rebuild.log
+          if-no-files-found: ignore
+          retention-days: 90
