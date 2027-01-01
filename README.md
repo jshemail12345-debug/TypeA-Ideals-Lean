@@ -4,17 +4,18 @@ Lean formalization project accompanying the Type A ideals manuscript.
 
 ## Project package
 
-The R1051 source package supplied for this upload is named `TypeA_Ideals_Lean_R1051.zip`.
+The R1051 source package is available at [`TypeA_Ideals_Lean_R1051.zip`](TypeA_Ideals_Lean_R1051.zip).
 
 - Archive entries: 3,465
 - Uncompressed archive size: 295,644,156 bytes
 - Compressed archive size: 23,485,383 bytes
+- SHA-256: `88d8b642a493aa103c7db3973690ad894f5c6fc10c62fb6ef16f3d58385bfb54`
 
-The archive includes Lean source files, audit and coverage logs, and project configuration. The archive itself is **not yet committed** to this repository.
+The uploaded archive was fetched from GitHub and its Git blob SHA matched the local original, confirming byte-for-byte identity.
 
 ## Manuscript
 
-The supplied TeX source has been uploaded at [`paper/main.tex`](paper/main.tex).
+The supplied TeX source is available at [`paper/main.tex`](paper/main.tex).
 
 - Original filename: `main(20270101-040327).tex`
 - Size: 148,011 bytes
@@ -28,4 +29,4 @@ The R1051 audit summary and environment report should be consulted together with
 
 - [x] README and artifact manifest
 - [x] Manuscript TeX source
-- [ ] R1051 Lean source archive
+- [x] R1051 Lean source archive
